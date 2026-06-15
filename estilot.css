@@ -1,0 +1,421 @@
+* { 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Evita que paddings quebrem o tamanho dos elementos */
+}
+
+body {
+    font-family: "Audiowide", sans-serif;
+    
+}
+
+/* Container do topo para alinhar logo e menu */
+.topo-pagina {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    z-index: 9999;
+    background-color: rgba(0, 0, 0, 0.5); /* Um fundo semi-transparente para o menu não sumir na foto */
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+}
+
+.menu {  
+    width: 100%;
+    margin-left: 20px;
+}
+
+.center ul {
+    display: flex;
+    list-style: none;
+}
+        
+.center ul li a {
+    padding: 0 25px;
+    height: 60px;
+    line-height: 60px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit; /* Herda a cor definida no 'li' */
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.4s;
+}
+
+.center ul li:first-child {   
+    color: #912f2f !important; 
+}
+
+.center ul li:hover { 
+    background-color: #971d1d42;
+    color: #ffffff; 
+}
+
+ /* 1. O banner continua relativo para segurar o conteúdo */
+.banner {
+    width: 100%;
+    position: relative; 
+    overflow: hidden;
+}
+
+.fundo1 {
+    width: 100%;
+    display: block; 
+    height: 100vh; /* Opcional: faz o banner ocupar a tela inteira */
+    object-fit: cover; /* Mantém a proporção da foto da Ferrari sem distorcer */
+}
+
+/* 2. NOVA CLASSE: Esta caixa vai flutuar em cima da imagem inteira */
+.conteudo-banner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* Alinha o texto e o botão no centro da tela vertical e horizontalmente */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    
+    background: rgba(0, 0, 0, 0.4); /* Escurece um pouco a imagem de fundo para o texto ficar legível */
+    padding-top: 60px; /* Evita que o menu fixo do topo cubra o texto */
+}
+
+/* 3. Ajustando seu texto para sumir com o fundo branco e destacar na imagem */
+.conteudo-principal {
+    padding: 20px 15%; 
+    background-color: transparent; /* Removemos o fundo branco */
+    color: #fff; /* Texto branco para dar contraste na imagem escura */
+    line-height: 1.6;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8); /* Sombra no texto para garantir a leitura */
+}
+
+.conteudo-principal h2 {
+    font-size: 2.5rem; /* Deixa o título imponente */
+    margin-bottom: 20px;
+}
+
+.conteudo-principal p {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+/* 4. RECOMENDAÇÃO para o Botão: Em vez de usar cm (que quebra em telas diferentes), 
+   como ele já está centralizado pelo flexbox, só precisamos de uma margem superior */
+.meu-botao a {
+    background-color: #912f2f; /* Vermelho Ferrari para combinar */
+    text-decoration: none;
+    color: inherit; /* Herda a cor definida no 'li' */
+    border: none;
+    color: white;
+    padding: 15px 32px;
+    border-radius: 8px; /* 30% deixava ele muito oval, alterei para um visual mais moderno */
+    font-size: 16px;
+    cursor: pointer;
+    font-family: "Audiowide", sans-serif;
+    transition: background 0.3s;
+    margin-top: 20px; /* Distância entre o último parágrafo e o botão */
+}
+
+.meu-botao:hover {
+    background-color: #b83a3a;
+}
+/* ==================== RODAPÉ ==================== */
+.rodape-pagina {
+    background-color: #222; /* Fundo grafite escuro */
+    color: #fff; /* Texto branco */
+    text-align: center; /* Centraliza o texto */
+    padding: 25px 20px; /* Cria um espaçamento interno em cima, embaixo e nas laterais */
+    width: 100%;
+}
+
+.rodape-pagina h5 {
+    font-size: 13px; /* Tamanho ideal para rodapé */
+    font-weight: normal; /* Tira o negrito excessivo do h5 */
+    line-height: 1.8; /* Dá um espaço respirável entre as duas linhas de texto */
+    letter-spacing: 0.5px;
+}
+
+/* Deixa a parte do "Trabalho acadêmico" um pouco menor e cinza claro */
+.rodape-pagina h5 span {
+    font-size: 11px;
+    color: #aaa; 
+}
+/* ==================== SEÇÃO DE CRÉDITOS ==================== */
+.red {
+    background-color: #111;
+}
+/* Centraliza todo o conteúdo na página */
+.container-creditos {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ocupa a altura inteira da tela */
+    padding-top: 60px; /* Evita que o menu do topo cubra o título */
+    text-align: center;
+    color: #fff; /* Texto branco para contrastar com o fundo vermelho */
+}
+
+.container-creditos h2 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Estilização da caixinha dos nomes */
+.caixa-nomes {
+    background-color: rgba(155, 5, 5, 0.966); /* Fundo preto semi-transparente super moderno */
+    border: 2px solid #000000; /* Borda com o vermelho Ferrari que você usou no botão */
+    border-radius: 12px; /* Cantos arredondados na caixinha */
+    padding: 30px 50px; /* Espaço interno para os nomes não ficarem apertados */
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.3); /* Sombra suave para dar profundidade */
+}
+
+.caixa-nomes p {
+    font-size: 1.3rem;
+    margin: 15px 0; /* Espaçamento entre um nome e outro */
+    letter-spacing: 1px; /* Espaçamento sutil entre as letras (combina com a fonte Audiowide) */
+}
+/* ==================== GALERIA CORRÍVEL LATERAL ==================== */
+.pin {
+    background-color: #111;
+}
+.galeria-secao {
+    padding: 40px 0;
+    background-color: #11111100; /* Fundo escuro para destacar as fotos */
+    color: #fff;
+    text-align: center;
+}
+
+.galeria-secao h2 {
+    margin-top: 6cm;
+}
+
+/* Este é o container que vai permitir o "scroll" para o lado */
+.galeria-container {
+    display: flex;
+    overflow-x: auto; /* Ativa a rolagem horizontal */
+    scroll-behavior: smooth; /* Deixa o movimento suave */
+    
+    /* ESSENCIAIS PARA O EFEITO DE "GRUDAR" A FOTO: */
+    scroll-snap-type: x mandatory; 
+    
+    padding: 20px;
+    gap: 20px; /* Espaço de 20px entre cada foto */
+}
+
+/* Estilização da caixinha de cada imagem */
+.galeria-item {
+    flex: 0 0 100%; /* Cada imagem vai ocupar 80% da largura da tela */
+    max-width: 800px; /* No PC, evita que fiquem gigantescas (ajuste como quiser) */
+    
+    /* Diz para a imagem "grudar" no centro quando o usuário parar de rolar */
+    scroll-snap-align: center; 
+    
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 350px; /* Define uma altura padrão para todas as fotos */
+    object-fit: cover; /* Não deixa a foto distorcer */
+    display: block;
+}
+
+/* Opcional: Esconde a barra de rolagem feia do navegador para o visual ficar limpo */
+.galeria-container::-webkit-scrollbar {
+    height: 8px; /* Dá para deixar uma barra fina e discreta */
+}
+.galeria-container::-webkit-scrollbar-thumb {
+    background: #912f2f; /* Barra da cor do seu botão da Ferrari */
+    border-radius: 10px;
+}
+.galeria-container::-webkit-scrollbar-track {
+    background: #222;
+}
+/* ==================== SEÇÃO DE ESPECIFICAÇÕES CENTRALIZADA ==================== */
+
+.secao-especificacoes {
+    background-color: #111;
+    color: #fff;
+    width: 100%;
+    padding: 80px 5% 60px;
+}
+
+.espec-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 50px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.espec-imagem {
+    flex: 1;
+    max-width: 1000px;
+}
+
+.espec-imagem img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    display: block;
+}
+
+.espec-container {
+    flex: 1;
+    width: 100%;
+    font-family: "Audiowide", sans-serif;
+    margin: 0 auto;
+}
+/* O container da tabela */
+.espec-container {
+    width: 100%;
+    max-width: 900px; /* Largura limite ideal baseada no site oficial */
+    font-family: "Audiowide", sans-serif;
+    margin: 0 auto; /* Força margens iguais nas laterais */
+}
+
+/* Alinhamento do título da tabela e o "X" da imagem */
+.espec-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #fff; /* Linha superior fina idêntica à imagem */
+    padding: 25px 0;
+}
+
+.espec-cabecalho h3 {
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+
+
+/* Estrutura das linhas de especificações */
+.espec-tabela {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.espec-linha {
+    display: flex;
+    justify-content: space-between; /* Força o nome na esquerda e o valor na direita */
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.3); /* Linha fina divisória sutil */
+    padding: 20px 0;
+    width: 100%;
+}
+
+/* Estilo do texto do lado esquerdo (Especificação) */
+.espec-nome {
+    font-size: 0.85rem;
+    color: #aaa; /* Tom cinza claro para dar o mesmo contraste elegante da foto */
+    letter-spacing: 1px;
+}
+
+/* Estilo do texto técnico do lado direito (Valores) */
+.espec-valor {
+    font-size: 1rem;
+    color: #fff;
+    text-align: right;
+}
+
+/* Nota de rodapé técnica */
+.espec-nota {
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: 20px;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.espec-nota p {
+    font-size: 0.8rem;
+    color: #aaa;
+    letter-spacing: 0.5px;
+}
+
+/* ==================== SEÇÃO DE IMPACTOS ==================== */
+.secao-impactos {
+    background-color: #111;
+    color: #fff;
+    padding: 80px 10%;
+}
+
+.secao-impactos h2 {
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+    color: #912f2f;
+    letter-spacing: 1px;
+}
+
+.secao-impactos p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: #ccc;
+    margin-bottom: 30px;
+    letter-spacing: 0.3px;
+}
+
+/* ==================== SEÇÃO SOBRE ==================== */
+.secao-sobre {
+    background-color: #111;
+    color: #fff;
+    padding: 80px 10%;
+}
+
+.secao-sobre h2 {
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+    color: #912f2f;
+    letter-spacing: 1px;
+}
+
+.secao-sobre p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: #ccc;
+    margin-bottom: 30px;
+    letter-spacing: 0.3px;
+}
+/* ==================== BOTÃO ÂNCORA FIXO ==================== */
+.ancora-topo {
+    position: fixed;
+    bottom: 20px; /* Distância do fundo da tela */
+    right: 20px;  /* Distância do canto direito da tela */
+    width: 50px;
+    height: 50px;
+    background-color: #912f2f; /* Vermelho Ferrari para combinar com o site */
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%; /* Deixa o botão redondo */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* Sombra para dar profundidade */
+    z-index: 10000; /* Garante que ele fique em cima de todos os elementos */
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.ancora-topo:hover {
+    background-color: #b83a3a; /* Vermelho mais claro no hover */
+    transform: scale(1.1); /* Dá um leve destaque ao passar o mouse */
+}
